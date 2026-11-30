@@ -21,6 +21,7 @@ ReadPackage("semigroups", "gap/elements/semiringmat.gi");
 ReadPackage("semigroups", "gap/elements/maxplusmat.gi");
 ReadPackage("semigroups", "gap/elements/boolmat.gi");
 ReadPackage("semigroups", "gap/elements/ffmat.gi");
+ReadPackage("semigroups", "gap/elements/fuzzymat.gi");
 ReadPackage("semigroups", "gap/elements/trans.gi");
 ReadPackage("semigroups", "gap/elements/elements.gi");
 ReadPackage("semigroups", "gap/elements/pperm.gi");

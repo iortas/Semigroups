@@ -1,0 +1,158 @@
+#############################################################################
+##
+#W  fuzzymat.xml
+#Y  Copyright (C) 2026                                  Rocco Giacomelli
+##
+##  Licensing information can be found in the README file of this package.
+##
+#############################################################################
+##
+
+<#GAPDoc Label="FuzzyMat">
+  <ManSection>
+    <Func Name = "FuzzyMat" Arg = "arg"/>
+    <Returns>A fuzzy matrix.</Returns>
+    <Description>
+      <C>FuzzyMat</C> returns the fuzzy matrix <C>mat</C> defined by its
+      argument. The argument must be:
+      <List>
+
+        <Mark>a matrix with entries in the closed interval <C>[0,1]</C></Mark>
+        <Item>
+          the argument <A>arg</A> is a list of <C>n</C> lists of length<C>n</C>
+          consisting of the values in the closed interval <C>[0,1]</C>,
+          these values can be  equivalently given as <C>floats</C>, 
+          <C>fractions<C/> or, if the value is one of <C>0</C> or <C>1</C>,
+          integers;
+        </Item>
+
+      </List>
+      <C>FuzzynMat</C> returns an error if the argument is not one of the
+      above types.
+
+      Note: to avoid undesided apprximation or floating point errors the values
+      will be converted to fractions by FuzzyMat, this means non rational real
+      values are not allowed.
+
+      <Example><![CDATA[
+gap> x := FuzzyMat([[0, 0], [1, 1]]);
+Matrix(IsFuzzyMat, [[0, 0], [1, 1]])
+gap> y := FuzzyMat([[11/17, 0.5], [1., 0.]]);
+Matrix(IsFuzzyMat, [[11/17, 1/2], [1, 0]])
+gap> x = y;
+false
+gap> Display(y);
+11/17   1/2
+    1     0]]>
+      </Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="LeftResidual">
+  <ManSection>
+    <Func Name = "LeftResidual" Arg = "mat1, mat2"/>
+    <Returns>A fuzzy matrix.</Returns>
+    <Description>
+      <C>LeftResidual</C> takes two fuzzy matrices <C>A</C> and <C>B</C> 
+      and returns the left residual of the first by the second. This is
+      generally written <C>A/B</C> and it is a matrix <C>C</C> whose
+      (i,j)th entry is the minimum over t of <C>A</C>(j,t) --- <C>mat1(i,t)</C>
+      where for <C>a</C>,<C>b</C> in <C>[0,1]</C>, define <C>a<C\> --- <C>b</C>
+      to be 1 if <C>a</C> is less than <C>b</C> and <C>b</C> otherwise
+
+      Note: We use a Godel Structure as this is easier to compute.
+
+      <Example><![CDATA[
+gap> x := FuzzyMat([[0.3, 0.2], [11/43, 1]]);
+Matrix(IsFuzzyMat, [[3/10, 1/5], [11/43, 1]])
+gap> y := FuzzyMat([[11/17, 0.5], [1., 0.]]);
+Matrix(IsFuzzyMat, [[11/17, 1/2], [1, 0]])
+gap> LeftResidual(x,y);
+Matrix(IsFuzzyMat, [[1, 1/2], [0, 0]]) ]]>
+      </Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="RightResidual">
+  <ManSection>
+    <Func Name = "RightResidual" Arg = "mat1, mat2"/>
+    <Returns>A fuzzy matrix.</Returns>
+    <Description>
+      <C>RightResidual</C> takes two fuzzy matrices <C>A</C> and <C>B</C> 
+      and returns the right residual of the first by the second. This is
+      generally written <C>A\B</C> and it is a matrix <C>C</C> whose
+      (i,j)th entry is the minimum over t of <C>A</C> (t,i) --- <C>B(t,j)</C>
+      where for <C>a</C>,<C>b</C> in <C>[0,1]</C>, define <C>a</C> --- <C>b</C>
+      to be 1 if <C>a</C> is less than <C>b</C> and <C>b</C> otherwise.
+
+      Note: We use a Godel Structure as this is easier to compute.
+
+      <Example><![CDATA[
+gap> x := FuzzyMat([[0.3, 0.2], [11/43, 1]]);
+Matrix(IsFuzzyMat, [[3/10, 1/5], [11/43, 1]])
+gap> y := FuzzyMat([[11/17, 0.5], [1., 0.]]);
+Matrix(IsFuzzyMat, [[11/17, 1/2], [1, 0]])
+gap> RightResidual(x,y);
+Matrix(IsFuzzyMat, [[1, 0], [1, 0]]) ]]>
+      </Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="FuzzyMatPseduoInverse">
+  <ManSection>
+    <Func Name = "FuzzyMatPseduoInverse" Arg = "mat"/>
+    <Returns>A fuzzy matrix.</Returns>
+    <Description>
+      <C>FuzzyMatPseduoInverse</C> takes a fuzzy matrices <C>A</C> and returns
+      a pseudo-inverse for it if this is exists and <C>fail</C> otherwise. 
+      A pseudo inverse for <C>A</C> is a fuzzy matrix <C>X</C> such that
+      <C>A</C> * <C>X</C> * <C>A</C> = <C>A</C> is satisfied. 
+
+
+      <Example><![CDATA[
+gap> x := FuzzyMat([[0.7, 23/24], [1, 9/14]]);
+Matrix(IsFuzzyMat, [[7/10, 23/24], [1, 9/14]])
+gap> FuzzyMatPseudoInverse(x);
+Matrix(IsFuzzyMat, [[9/14, 1], [1, 7/10]])
+gap> A := FuzzyMat([[1,0.9,0.2],[0.5,0.8,2/13],[0.3,0.3,0.7]]); 
+Matrix(IsFuzzyMat, [[1, 9/10, 1/5], [1/2, 4/5, 2/13], [3/10, 3/10, 7/10]])
+gap> FuzzyMatPseudoInverse(A);
+fail]]>
+      </Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="FuzzyMatInverse">
+  <ManSection>
+    <Func Name = "FuzzyMatInverse" Arg = "mat"/>
+    <Returns>A fuzzy matrix.</Returns>
+    <Description>
+      <C>FuzzyMatInverse</C> takes a fuzzy matrices <C>A</C> and returns
+      a semigroup inverse for it if this is exists and <C>fail</C> otherwise.
+      A semigroup inverse, for <C>A</C> is a fuzzy matrix <C>X</C> such that
+      <C>A</C> * <C>X</C> * <C>A</C> = <C>A</C> and 
+      <C>X</C> * <C>A</C> * <C>X</C> = <C>X</C> are both satisfied.
+
+      Note: FuzzyMatInverse uses FuzzyMatPseudoInverse and given the result of
+      this opration <C>Y<C/>, it returns <C>Y</C> * <C>A</C> * <C>Y</C>. 
+      Inverses and pseudo-inverses will generally not be equal, but one 
+      exists if an only if the other does.
+      <Ref Oper="FuzzyMatPseudoInverse"/>
+
+      <Example><![CDATA[
+gap> x := FuzzyMat([[0.7, 23/24], [1, 9/14]]);
+Matrix(IsFuzzyMat, [[7/10, 23/24], [1, 9/14]])
+gap> FuzzyMatInverse(x);      
+Matrix(IsFuzzyMat, [[9/14, 1], [23/24, 7/10]])
+gap> A := FuzzyMat([[1,0.9,0.2],[0.5,0.8,2/13],[0.3,0.3,0.7]]); 
+Matrix(IsFuzzyMat, [[1, 9/10, 1/5], [1/2, 4/5, 2/13], [3/10, 3/10, 7/10]])
+gap> FuzzyMatInverse(A);
+fail]]>
+      </Example>
+    </Description>
+  </ManSection>
+<#/GAPDoc>
