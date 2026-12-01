@@ -780,3 +780,39 @@ function(semiring, x, dim)
   return Matrix(semiring,
                 SEMIGROUPS.MatrixTrans(x, dim, 0, 1));
 end);
+
+# The following method was not implemented in the main branch I was working in
+# because after having developing the method, despite many attempts, I couldn't
+# find a valid reference for it. The result was originally suggested by Gemini,
+# that later, although it required some serious confrontation, admitted It had 
+# no reference for it.
+# Since it's not obvious this would work I originally decided to not upload it
+# but Professor James Mitchell suggested it should still be taken in
+# consideration as part of the overall work i have done for the VIP I was
+# undertaking. These are the reasons  i created a separate branch for it and
+# why no documentation or tests are present for it.
+
+InstallMethod(MaxPlusMatInverse, "for a matrix over the MaxPlus Semiring",
+[IsMaxPlusMatrix],
+function(M)
+local L, A, B, i, j, row, p, q;
+  A := AsList(M);
+  L := Length(A);
+  B := NullMat(L,L);
+  for i in [1 .. L] do
+      for j in [1 .. L] do 
+          row := NullMat(1,L^2)[1];
+          for p in [1 .. L] do
+              for q in [1 .. L] do
+                  row[p*p] := A[p,q] - A[p,i] - A[q,i];
+              od;
+          od;
+          B[i,j] := Minimum(row);
+      od;
+  od;
+  if A * B * A = A then
+      return B;
+  else
+      return fail;
+  fi;
+end);

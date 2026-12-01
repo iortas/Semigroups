@@ -129,3 +129,5 @@ BindGlobal("NTPMatrixType",
 
 DeclareAttribute("ThresholdNTPMatrix", IsNTPMatrix);
 DeclareAttribute("PeriodNTPMatrix", IsNTPMatrix);
+
+DeclareOperation("MaxPlusMatInverse", [IsMaxPlusMatrix]);
