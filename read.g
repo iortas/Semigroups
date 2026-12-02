@@ -19,6 +19,7 @@ ReadPackage("semigroups", "gap/elements/bipart.gi");
 ReadPackage("semigroups", "gap/elements/blocks.gi");
 ReadPackage("semigroups", "gap/elements/semiringmat.gi");
 ReadPackage("semigroups", "gap/elements/maxplusmat.gi");
+ReadPackage("semigroups", "gap/elements/nonnegativeqmat.gi");
 ReadPackage("semigroups", "gap/elements/boolmat.gi");
 ReadPackage("semigroups", "gap/elements/ffmat.gi");
 ReadPackage("semigroups", "gap/elements/trans.gi");
