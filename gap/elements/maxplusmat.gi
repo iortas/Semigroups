@@ -789,8 +789,8 @@ end);
 # Since it's not obvious this would work I originally decided to not upload it
 # but Professor James Mitchell suggested it should still be taken in
 # consideration as part of the overall work i have done for the VIP I was
-# undertaking. These are the reasons  i created a separate branch for it and
-# why no documentation or tests are present for it.
+# undertaking. For these reasons I created a separate branch for it and since
+# I doubt the method is valid no documentation or tests are present for it.
 
 InstallMethod(MaxPlusMatInverse, "for a matrix over the MaxPlus Semiring",
 [IsMaxPlusMatrix],
