@@ -59,7 +59,8 @@ gap> Display(y);
       generally written <C>A/B</C> and it is a matrix <C>C</C> whose
       (i,j)th entry is the minimum over t of <C>A</C>(j,t) --- <C>mat1(i,t)</C>
       where for <C>a</C>,<C>b</C> in <C>[0,1]</C>, define <C>a<C\> --- <C>b</C>
-      to be 1 if <C>a</C> is less than <C>b</C> and <C>b</C> otherwise
+      to be 1 if <C>a</C> is less than or equal to<C>b</C> and <C>b</C>
+      otherwise.
 
       Note: We use a Godel Structure as this is easier to compute.
 
@@ -85,7 +86,8 @@ Matrix(IsFuzzyMat, [[1, 1/2], [0, 0]]) ]]>
       generally written <C>A\B</C> and it is a matrix <C>C</C> whose
       (i,j)th entry is the minimum over t of <C>A</C> (t,i) --- <C>B(t,j)</C>
       where for <C>a</C>,<C>b</C> in <C>[0,1]</C>, define <C>a</C> --- <C>b</C>
-      to be 1 if <C>a</C> is less than <C>b</C> and <C>b</C> otherwise.
+      to be 1 if <C>a</C> is less than or euqal to <C>b</C> and <C>b</C>
+      otherwise.
 
       Note: We use a Godel Structure as this is easier to compute.
 

@@ -8,8 +8,37 @@
 #############################################################################
 ##
 
-# reference: https://www.researchgate.net/publication/308200335_The_existence_
-# of_generalized_inverses_of_fuzzy_matrices
+# Fuzzy matrices can be thought of as the corresponding construction to boolean
+# matrices in fuzzy logic. Fuzzy logic itself is an extension of standard logic
+# that allows an infinite range of truth values between false (0) and true (1);
+# Fuzzy logic is of both theoretical ineterested and of practical use, as it is
+# now widely used in statistical and computing applications (mostly through
+# fuzzy  matrices themselves) but the initial interested and the main
+# theoretical developments come from a logical standpoint.
+# The basic operation in fuzzy logic are a+b = min(a,b) and a*b = max(a,b) which
+# are linearly extended to fuzzy matrices in the natural way. Other operations
+# are often defined in varying ways, in particular is of interest to the
+# following implementation the operation a->b (denoted a --- b in the
+# documnetation) which can be defined in multiple ways and which allows to
+# define left and right residuals on Fuzzy matrices, this operations are
+# defined in the documentaion for the LeftResidual and RightResidual
+# respectively. Even though there are different possible definitions the
+# validity of the method implement for inverses here does not depend on the
+# choice of -> taken so we use (as noted in the documentation) the easiest to
+# compute. This is the definition used in the Godel Structure i.e. define 
+# a -> b = 1 if a<=b  a -> b = b otherwise. 
+# No consider A, B, C fuzzy matrices.
+# If we denote A\C to be the right residual of C by A and C/B to be the
+# left residual of C by B the formula for a pseudo-inverse of A (in fact the
+# greatest pseudo-inverse of A) is A\A/A (noting these are associative).
+# Consequently to get a semigroup inverse of A (in fact the greatest semigroup
+# inverse of A) one can take (A\A/A)A(A\A/A).
+# The functions below do this and to do so develop multiplication, addition and
+# both left and right residuation on the newly defined objects.
+# For the used results the reference is 
+# "The existence of generalized inverses of fuzzy matrices"
+# (Miroslav Ćirić and Jelena Ignjatović)
+# https://doi.org/10.1007/978-3-030-01632-6_2
 
 InstallMethod(SEMIGROUPS_TypeViewStringOfMatrixOverSemiring,
 "for a fuzzy matrix",
